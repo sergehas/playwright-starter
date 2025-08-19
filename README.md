@@ -14,23 +14,19 @@ Optionally, you may want to install locally test browser : see [Install browsers
 
 > in a nutshell, run `npx playwright install`
 
-## Development server
+## Development server/target app
 
 The sample tests are base on app available in this [GitHub Repo](https://github.com/sergehas/angular-16-material-demos)
 
 ## end-to-end tests
 
+You may need to run `npx playwright install` to install locally all browsers.
+
 ### Recording e2e test
 
 #### Local development
 
-If you whish to recode a test against the local development app, you need to start the app. in a dedicated console (as usual)
-
-```shell
-npm start
-```
-
-by default, the app is accessible at <http://localhost:4200>
+> this app contain **only** tests. Recording or playing these tests requires the tested/target app to be started on its own
 
 #### Recording a test
 
