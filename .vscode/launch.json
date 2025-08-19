@@ -1,0 +1,50 @@
+{
+  // Use IntelliSense to learn about possible attributes.
+  // Hover to view descriptions of existing attributes.
+  // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "View report",
+      "request": "launch",
+      "runtimeArgs": ["run-script", "report"],
+      "runtimeExecutable": "npm",
+      "skipFiles": ["<node_internals>/**"],
+      "type": "node"
+    },
+
+    {
+      "type": "node-terminal",
+      "name": "Start recording",
+      "request": "launch",
+      "command": "npm run record ${input:url}",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "type": "node-terminal",
+      "name": "Show report",
+      "request": "launch",
+      "command": "npm run report",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "type": "node-terminal",
+      "name": "run all tests",
+      "request": "launch",
+      "command": "npm run e2e",
+      "cwd": "${workspaceFolder}",
+      "postDebugTask": "npm: report",
+      "env": {
+        "CI": "true"
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "id": "url",
+      "type": "promptString",
+      "description": "Enter the URL to record",
+      "default": "http://localhost:4200"
+    }
+  ]
+}
